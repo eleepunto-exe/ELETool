@@ -4353,7 +4353,7 @@ async function compressSpritesheetRun(){
         if(!/^\s*<\?xml/i.test(xmlText))xmlText='<?xml version="1.0" encoding="UTF-8"?>\n'+xmlText;
         // Todos los XML exportados por ELETool usan una única firma de autor.
         xmlText=xmlText.replace(/<!--[\s\S]*?(?:Hecho por la página|eleepunto-exe\.github\.io\/ELETool|Combinado por ELETool|Creador de Sprites Masivos de ELETool)[\s\S]*?-->/gi,"");
-        xmlText=xmlText.replace(/<!--[\s\S]*?XML CREADO POR ELE[\s\S]*?-->/gi,"");
+        xmlText=xmlText.replace(/<!--[\s\S]*?CREADO CON ELETOOL[\s\S]*?-->/gi,"");
         xmlText=xmlText.replace(/(<\?xml[^>]*\?>)/i,"$1\n<!-- CREADO CON ELETOOL -->");
         const zip=new JSZip();zip.file(name+".png",blob,{compression:"STORE"});zip.file(name+".xml",xmlText);
         const out=await zip.generateAsync({type:"blob",compression:"DEFLATE"});downloadBlob(out,name+".zip");
