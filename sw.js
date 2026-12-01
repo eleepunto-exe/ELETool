@@ -1,4 +1,4 @@
-const CACHE_NAME = "eletool-v1.3.0-r2";
+const CACHE_NAME = "eletool-v1.3.1-r1";
 
 const ASSETS = [
   "./",
