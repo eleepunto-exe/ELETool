@@ -3126,7 +3126,7 @@ async function buildSpritesheet(frames, trimTransparentMargins=false, trimSheetE
 
 function buildXML(allNormalFrames, spritesheetFileName, sheet=null) {
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-    xml += `<!-- XML CREADO POR ELE -->\n`;
+    xml += `<!-- CREADO CON ELETOOL -->\n`;
     xml += `<TextureAtlas imagePath="${escapeXML(spritesheetFileName || "spritesheet.png")}">\n`;
     const valid = allNormalFrames.filter(frame=>frame.loaded&&frame.image);
     if(!valid.length)return xml+`</TextureAtlas>`;
@@ -4354,7 +4354,7 @@ async function compressSpritesheetRun(){
         // Todos los XML exportados por ELETool usan una única firma de autor.
         xmlText=xmlText.replace(/<!--[\s\S]*?(?:Hecho por la página|eleepunto-exe\.github\.io\/ELETool|Combinado por ELETool|Creador de Sprites Masivos de ELETool)[\s\S]*?-->/gi,"");
         xmlText=xmlText.replace(/<!--[\s\S]*?XML CREADO POR ELE[\s\S]*?-->/gi,"");
-        xmlText=xmlText.replace(/(<\?xml[^>]*\?>)/i,"$1\n<!-- XML CREADO POR ELE -->");
+        xmlText=xmlText.replace(/(<\?xml[^>]*\?>)/i,"$1\n<!-- CREADO CON ELETOOL -->");
         const zip=new JSZip();zip.file(name+".png",blob,{compression:"STORE"});zip.file(name+".xml",xmlText);
         const out=await zip.generateAsync({type:"blob",compression:"DEFLATE"});downloadBlob(out,name+".zip");
         status.textContent="Listo: "+image.naturalWidth+"×"+image.naturalHeight+" px → "+outW+"×"+outH+" px ("+(outW*outH/1e6).toFixed(2)+" MP). Se descargó "+name+".zip con la hoja PNG y el XML actualizado.";
@@ -4815,7 +4815,7 @@ async function mergeSpritesheetsRun() {
             ctx.drawImage(f.source.img,f.srcX,f.srcY,f.w,f.h,dx,dy,dw,dh);
         });
         const blob=await new Promise(function(resolve,reject){canvas.toBlob(b=>b?resolve(b):reject(new Error("No se pudo exportar el PNG combinado. El tamaño podría superar lo que soporta tu navegador.")),"image/png");});
-        let xml='<?xml version="1.0" encoding="UTF-8"?>\n<!-- XML CREADO POR ELE -->\n<TextureAtlas imagePath="'+escapeXML(packageName)+'.png">\n';
+        let xml='<?xml version="1.0" encoding="UTF-8"?>\n<!-- CREADO CON ELETOOL -->\n<TextureAtlas imagePath="'+escapeXML(packageName)+'.png">\n';
         allFrames.forEach(function(f){const attrs=[];Array.from(f.node.attributes).forEach(function(a){let value=a.value;if(a.name==="name")value=f.finalName;else if(a.name==="x")value=String(f.outX);else if(a.name==="y")value=String(f.outY);else if(a.name==="width")value=String(f.outW);else if(a.name==="height")value=String(f.outH);else if(scale<1&&["frameX","frameY","frameWidth","frameHeight"].includes(a.name)){const n=Number(value);if(Number.isFinite(n))value=String(Math.round(n*scale));}attrs.push(a.name+'="'+escapeXML(value)+'"');});if(!f.node.hasAttribute("x"))attrs.push('x="'+f.outX+'"');if(!f.node.hasAttribute("y"))attrs.push('y="'+f.outY+'"');if(!f.node.hasAttribute("width"))attrs.push('width="'+f.outW+'"');if(!f.node.hasAttribute("height"))attrs.push('height="'+f.outH+'"');xml+="    <SubTexture "+attrs.join(" ")+"/>\n";});
         xml+="</TextureAtlas>";
         const zip=new JSZip();zip.file(packageName+".png",blob,{compression:"STORE"});zip.file(packageName+".xml",xml);const out=await zip.generateAsync({type:"blob",compression:"DEFLATE"});
@@ -5013,7 +5013,7 @@ document.getElementById("imageConverterDownloadButton").addEventListener("click"
     return {blob:blob,width:width,height:height,cellWidth:cellWidth,cellHeight:cellHeight,columns:grid.columns,ratio:ratio,trimmed:trim};
   }
   function buildMassiveXML(frames,packageName,sheet){
-    let xml='<?xml version="1.0" encoding="UTF-8"?>\n<!-- XML CREADO POR ELE -->\n<TextureAtlas imagePath="'+escapeXML(packageName)+'.png">\n';
+    let xml='<?xml version="1.0" encoding="UTF-8"?>\n<!-- CREADO CON ELETOOL -->\n<TextureAtlas imagePath="'+escapeXML(packageName)+'.png">\n';
     frames.forEach(function(frame,index){
       const x=Math.round((index%sheet.columns)*sheet.cellWidth*sheet.ratio),y=Math.round(Math.floor(index/sheet.columns)*sheet.cellHeight*sheet.ratio),w=Math.max(1,Math.round(frame.width*sheet.ratio)),h=Math.max(1,Math.round(frame.height*sheet.ratio));
       const frameName=frame.outputName.replace(/\.png$/i,"");
